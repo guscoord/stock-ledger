@@ -40,6 +40,10 @@
         <p class="text-[11px] text-slate-300 mt-0.5 truncate" id="headerSubtitle">SBI証券・NISA成長投資枠240万円＋10%現金温存</p>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnHeaderSync" type="button" title="GitHubから最新を同期" class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">同期</span>
+        </button>
         <button id="btnSampleToggle" type="button" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
           サンプル表示
         </button>
@@ -181,6 +185,44 @@
 
     <!-- ==================== VIEW 4: 履歴・YAML同期・設定 ==================== -->
     <section id="view-sync" class="hidden space-y-4">
+      <!-- Auto Sync Card (Chatwork -> GitHub Private Repo -> Mobile App) -->
+      <div class="rounded-2xl bg-white p-4 shadow-sm border border-emerald-200/90 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+            <i data-lucide="cloud-download" class="w-4 h-4 text-emerald-600"></i>
+            <span>Chatwork連動（GitHub自動同期）</span>
+          </h2>
+          <span id="ghSyncBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">未接続</span>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Chatworkマイチャットで売買報告すると GitHub の非公開リポジトリ（<code class="px-1 py-0.5 bg-slate-100 rounded text-[11px]">portfolio.yaml</code>）が自動更新されます。読取専用トークンをこのスマホに1回登録しておくと、<strong>アプリを開くたびに自動で最新残高・保有株・ウォッチ銘柄が反映</strong>されます。
+        </p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="ghOwner" class="block text-[11px] font-semibold text-slate-600 mb-1">GitHubユーザー名</label>
+            <input id="ghOwner" type="text" value="guscoord" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="ghRepo" class="block text-[11px] font-semibold text-slate-600 mb-1">非公開リポジトリ名</label>
+            <input id="ghRepo" type="text" value="ai-stock-advisor" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+        <div>
+          <label for="ghToken" class="block text-[11px] font-semibold text-slate-600 mb-1">読取専用トークン（Fine-grained PAT・このスマホ内のみ保存）</label>
+          <input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <button id="btnGhSyncNow" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>保存して今すぐ自動同期</span>
+          </button>
+          <button id="btnGhClearToken" type="button" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+            解除
+          </button>
+        </div>
+        <p id="ghSyncStatus" class="text-[11px] text-slate-500">最終同期: まだ同期していません</p>
+      </div>
+
       <!-- YAML Sync Card -->
       <div class="rounded-2xl bg-white p-4 shadow-sm border border-slate-200/80 space-y-3">
         <div class="flex items-center justify-between">
@@ -1190,6 +1232,7 @@
         const nextBudget = clone(state.budget);
         const nextHoldings = [];
         const nextWatchlist = [];
+        const nextHistory = [];
         let section = '';
         let currentItem = null;
 
@@ -1209,16 +1252,18 @@
           if (/^budget\s*:/.test(line)) { section = 'budget'; currentItem = null; continue; }
           if (/^holdings\s*:/.test(line)) { section = 'holdings'; currentItem = null; continue; }
           if (/^watchlist\s*:/.test(line)) { section = 'watchlist'; currentItem = null; continue; }
+          if (/^trade_history\s*:/.test(line)) { section = 'trade_history'; currentItem = null; continue; }
           if (/^[a-zA-Z_]+\s*:/.test(line)) { section = 'other'; currentItem = null; continue; }
 
           if (section === 'budget') {
             const m = trimmed.match(/^([a-zA-Z0-9_]+)\s*:\s*(.+)$/);
             if (m) nextBudget[m[1]] = cleanVal(m[2]);
-          } else if (section === 'holdings' || section === 'watchlist') {
+          } else if (section === 'holdings' || section === 'watchlist' || section === 'trade_history') {
             if (trimmed.startsWith('- ')) {
               currentItem = {};
               if (section === 'holdings') nextHoldings.push(currentItem);
-              else nextWatchlist.push(currentItem);
+              else if (section === 'watchlist') nextWatchlist.push(currentItem);
+              else nextHistory.push(currentItem);
               const rest = trimmed.slice(2).trim();
               const m = rest.match(/^([a-zA-Z0-9_]+)\s*:\s*(.+)$/);
               if (m) currentItem[m[1]] = cleanVal(m[2]);
@@ -1257,7 +1302,22 @@
             updated_at: String(w.updated_at || new Date().toISOString().slice(0, 10))
           }));
 
-        return { budget: nextBudget, holdings: normHoldings, watchlist: normWatch };
+        const normTrades = nextHistory
+          .filter((t) => t.code)
+          .map((t, i) => ({
+            id: 't_gh_' + t.code + '_' + i,
+            timestamp: String(t.timestamp || t.sell_date || ''),
+            side: 'SELL',
+            code: String(t.code),
+            name: String(t.name || t.code),
+            shares: Number(t.shares) || 100,
+            price: Number(t.sell_price || t.price) || 0,
+            account: String(t.account || 'NISA成長投資枠'),
+            strategy: String(t.strategy || 'うねり投資'),
+            realized_pnl: t.pnl_after_tax !== undefined ? Number(t.pnl_after_tax) : null
+          }));
+
+        return { budget: nextBudget, holdings: normHoldings, watchlist: normWatch, trades: normTrades };
       }
 
       function renderAll() {
@@ -1672,8 +1732,132 @@
         showToast('初期状態（0件・NISA240万円）へリセットしました');
       });
 
-      // Initial render
+      // ==================== GITHUB AUTO-SYNC (CHATWORK連携) ====================
+      const GH_SYNC_KEY = 'kamioka_gh_sync_cfg_v1';
+
+      function loadGhConfig() {
+        try {
+          const raw = localStorage.getItem(GH_SYNC_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return { owner: 'guscoord', repo: 'ai-stock-advisor', path: 'portfolio.yaml', token: '', lastSync: '' };
+      }
+
+      function saveGhConfig(cfg) {
+        try {
+          localStorage.setItem(GH_SYNC_KEY, JSON.stringify(cfg));
+        } catch (e) {}
+      }
+
+      function renderGhSyncUi() {
+        const cfg = loadGhConfig();
+        const ownerEl = document.getElementById('ghOwner');
+        const repoEl = document.getElementById('ghRepo');
+        const tokenEl = document.getElementById('ghToken');
+        const badgeEl = document.getElementById('ghSyncBadge');
+        const statusEl = document.getElementById('ghSyncStatus');
+        if (ownerEl) ownerEl.value = cfg.owner || 'guscoord';
+        if (repoEl) repoEl.value = cfg.repo || 'ai-stock-advisor';
+        if (tokenEl) tokenEl.value = cfg.token || '';
+        if (badgeEl) {
+          if (cfg.token) {
+            badgeEl.textContent = '自動同期ON';
+            badgeEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+          } else {
+            badgeEl.textContent = '未接続';
+            badgeEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
+          }
+        }
+        if (statusEl) {
+          statusEl.textContent = cfg.lastSync
+            ? `最終自動同期: ${cfg.lastSync}（${cfg.owner}/${cfg.repo}）`
+            : '最終同期: まだ同期していません';
+        }
+      }
+
+      async function syncFromGitHub(silent) {
+        const cfg = loadGhConfig();
+        if (!cfg.token) {
+          if (!silent) {
+            activeTab = 'sync';
+            renderAll();
+            showToast('先に「履歴・同期」タブで読取専用トークンを登録してください');
+          }
+          return;
+        }
+        const statusEl = document.getElementById('ghSyncStatus');
+        if (statusEl) statusEl.textContent = 'GitHubから最新データを取得中...';
+
+        try {
+          const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodeURIComponent(cfg.path || 'portfolio.yaml')}?t=${Date.now()}`;
+          const resp = await fetch(url, {
+            headers: {
+              Authorization: 'Bearer ' + cfg.token,
+              Accept: 'application/vnd.github.raw+json'
+            }
+          });
+          if (!resp.ok) {
+            throw new Error(`HTTP ${resp.status}（トークン権限またはリポジトリ名を確認してください）`);
+          }
+          let yamlText = await resp.text();
+          if (yamlText.trim().startsWith('{')) {
+            const obj = JSON.parse(yamlText);
+            if (obj.content) {
+              const bin = atob(obj.content.replace(/\n/g, ''));
+              const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+              yamlText = new TextDecoder('utf-8').decode(bytes);
+            }
+          }
+          const parsed = parseYaml(yamlText);
+          state.budget = parsed.budget;
+          state.holdings = parsed.holdings;
+          state.watchlist = parsed.watchlist;
+          if (parsed.trades && parsed.trades.length > 0) {
+            state.trades = parsed.trades;
+          }
+          state.isSample = false;
+          saveState();
+
+          cfg.lastSync = nowStamp();
+          saveGhConfig(cfg);
+          renderGhSyncUi();
+          renderAll();
+          showToast(`自動同期完了（保有${parsed.holdings.length}件・ウォッチ${parsed.watchlist.length}件）`);
+        } catch (err) {
+          if (statusEl) statusEl.textContent = '同期エラー: ' + (err && err.message ? err.message : '通信失敗');
+          if (!silent) showToast('同期に失敗しました。トークン設定を確認してください');
+        }
+      }
+
+      document.getElementById('btnGhSyncNow').addEventListener('click', () => {
+        const cfg = loadGhConfig();
+        cfg.owner = (document.getElementById('ghOwner').value || 'guscoord').trim();
+        cfg.repo = (document.getElementById('ghRepo').value || 'ai-stock-advisor').trim();
+        cfg.token = (document.getElementById('ghToken').value || '').trim();
+        saveGhConfig(cfg);
+        renderGhSyncUi();
+        syncFromGitHub(false);
+      });
+
+      document.getElementById('btnGhClearToken').addEventListener('click', () => {
+        const cfg = loadGhConfig();
+        cfg.token = '';
+        cfg.lastSync = '';
+        saveGhConfig(cfg);
+        renderGhSyncUi();
+        showToast('GitHub自動同期を解除しました');
+      });
+
+      document.getElementById('btnHeaderSync').addEventListener('click', () => {
+        syncFromGitHub(false);
+      });
+
+      // Initial render + automatic sync if token is saved
+      renderGhSyncUi();
       renderAll();
+      if (loadGhConfig().token) {
+        syncFromGitHub(true);
+      }
     })();
   </script>
 </body>
