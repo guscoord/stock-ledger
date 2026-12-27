@@ -1,11 +1,20 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://api.github.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="ledger-build" content="18"><title>上岡式 ｜ うねり投資台帳</title>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://api.github.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="ledger-build" content="19"><title>上岡式 ｜ うねり投資台帳</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:20px;background:#f1f5f7;color:#172e41;font:14px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}header,nav,.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}h1,h2,h3,p{margin:0}header{margin:6px 0 18px}h1{font-size:21px}h2{font-size:18px}h3{margin:20px 0 8px;font-size:15px}small,.muted,summary{font-size:12px;color:#52687c}button,.button,a{font:inherit;text-decoration:none;cursor:pointer;border-radius:10px;color:#164868;padding:8px 13px;background:white;border:1px solid #d8e3eb}button:first-child{background:#145862;color:white}button:disabled{opacity:.6}section,details,.box{border-radius:18px;background:white;border:1px solid #dce5eb;padding:20px;margin-bottom:14px;min-width:0}summary{cursor:pointer;font-weight:700}details p{margin:10px 0}#msg{padding:10px 0;font-size:13px}#msg.bad{color:#9a380b;font-weight:bold}.hero{background:linear-gradient(110deg,#112941,#13515e);color:white;border:0}.hero small{color:#bed7e2}.hero strong{font-size:clamp(26px,5vw,38px);letter-spacing:.01em;display:block}.grid,.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.nums{gap:9px;margin-top:14px}.nums b,.nums small{display:block}.nums b{font-size:16px}.track{height:7px;border-radius:6px;background:#a9b8ff;margin-top:16px;overflow:hidden}.track i{display:block;height:100%;background:#60d7bf}.account{border-top:5px solid var(--c)}.account h2,.accent{color:var(--c)}.amount{font-size:24px;font-weight:750}article{border-top:1px solid #dce5eb;padding:13px 0;overflow-wrap:anywhere}article .nums{grid-template-columns:repeat(3,minmax(0,1fr))}article .nums b{font-size:14px}.tag{display:inline-block;background:#def4ee;color:#086455;border-radius:7px;padding:3px 9px;font-size:12px;font-weight:700}.sell{background:#fff0de;color:#8e4115}.empty{background:#f4f7fa;padding:12px;border-radius:10px;font-size:13px;color:#455b70}.reason{margin-top:9px;color:#576980;font-size:12px}.negative{color:#af3629}.pos{color:#087660}nav{justify-content:flex-start;margin:15px 0}nav a{flex:1;text-align:center;font-weight:700}section{scroll-margin:12px}footer{padding:20px 0;color:#52687c}input{max-width:100%}#import{display:none}a:hover,button:hover,.button:hover{filter:brightness(.95)}@media(max-width:780px){body{padding:12px}.grid{display:block}section,.box,details{padding:15px}.nums b{font-size:15px}article .nums b{font-size:13px}article .nums small{font-size:11px}.amount{font-size:22px}}@media print{header .row,nav,footer,details{display:none}article{break-inside:avoid}}
-.goals{border-top:4px solid #12645e;scroll-margin:10px}.goals details{padding:12px;margin:12px 0 0;border-radius:12px}.goals summary{color:#164868;font-size:14px}.reviewtop{background:#eaf5f4;padding:14px;border-radius:12px;margin-top:12px;color:#13515e}.reviewtop .nums b{font-size:22px}.reviewtop progress{display:block;width:100%;height:9px;accent-color:#147568;margin:10px 0}.criterion{display:grid;align-items:center;grid-template-columns:1fr auto auto;gap:7px;border-bottom:1px solid #edf1f4;padding:10px 0;font-size:13px;overflow-wrap:anywhere}.criterion small{display:block}.criterion .tag{font-size:11px;padding:3px 6px}.gray{color:#52647b;background:#edf2f6}.goals table{width:100%;text-align:right;border-collapse:collapse;margin-top:10px;font-size:13px}.goals td,.goals th{padding:6px 2px;border-bottom:1px solid #edf1f4}.goals th:first-child{text-align:left}.goals tbody tr:nth-child(3){background:#eaf5f4;color:#13515e}.goals .reason{font-size:12px}@media(max-width:420px){.goals{padding:12px}.goals details{padding:9px}.criterion{font-size:12px;gap:5px}.criterion small{font-size:11px}.goals h2{font-size:16px}}#wave section{border-top:5px solid #116663}#wave h2{font-size:23px}#wave .nums{display:grid;grid-template-columns:1fr 1fr}#wave .nums b{font-size:18px}#wave .wstep{border-left:3px solid #d1dfdf;padding:10px 14px;margin:4px 0}#wave .focus{background:#ebf6f4;border-color:#117567}#wave .wstop{margin:14px 0;padding:12px;border-radius:10px;color:#893d18;background:#fff4e8;font-size:13px}#wave details{padding:12px;margin-bottom:9px}#wave form{display:flex;gap:6px;flex-wrap:wrap}#wave input,#wave select{font-size:16px;padding:6px;border:1px solid #b3c8cc;border-radius:8px;max-width:100%;min-width:0}#wave input[type=number]{width:120px}#wave [role=status]{color:#973f23}</style><header><div><small>上岡式　/　W64　01.8</small><h1>うねり投資台帳</h1></div><div class="row"><button id="sync">↻ 最新に更新</button><label class="button" for="import">JSON読込</label><input type="file" accept=".json,application/json" id="import"></div></header>
-<span class="tag">実約定を手動記録・自動発注なし</span> <small>日本時間 ｜ 金額は円・税引前</small><div><small id="version" role="status"></small> <a id="refreshPage" href="./index.html?v=018">画面を再読込</a></div><div id="msg" role="status">読込中…</div><div id="wave"></div><main id="app"></main><details id="help"><summary>同期の確認と手動読込</summary><p>旧台帳で連携済みのブラウザでは、同じ読取設定で非公開台帳を取得します。旧台帳の残高や設定は変更しません。</p><p>未連携の端末では下のリンクで GitHub にログインし、paper.json をダウンロードして「JSON読込」で選択してください。読み込んだファイルは端末外に送信しません。</p><a href="https://github.com/guscoord/ai-stock-advisor/blob/main/forward/paper.json">非公開の paper.json を開く ↗</a></details><div id="goals"></div>
+.goals{border-top:4px solid #12645e;scroll-margin:10px}.goals details{padding:12px;margin:12px 0 0;border-radius:12px}.goals summary{color:#164868;font-size:14px}.reviewtop{background:#eaf5f4;padding:14px;border-radius:12px;margin-top:12px;color:#13515e}.reviewtop .nums b{font-size:22px}.reviewtop progress{display:block;width:100%;height:9px;accent-color:#147568;margin:10px 0}.criterion{display:grid;align-items:center;grid-template-columns:1fr auto auto;gap:7px;border-bottom:1px solid #edf1f4;padding:10px 0;font-size:13px;overflow-wrap:anywhere}.criterion small{display:block}.criterion .tag{font-size:11px;padding:3px 6px}.gray{color:#52647b;background:#edf2f6}.goals table{width:100%;text-align:right;border-collapse:collapse;margin-top:10px;font-size:13px}.goals td,.goals th{padding:6px 2px;border-bottom:1px solid #edf1f4}.goals th:first-child{text-align:left}.goals tbody tr:nth-child(3){background:#eaf5f4;color:#13515e}.goals .reason{font-size:12px}@media(max-width:420px){.goals{padding:12px}.goals details{padding:9px}.criterion{font-size:12px;gap:5px}.criterion small{font-size:11px}.goals h2{font-size:16px}}#wave section{border-top:5px solid #116663}#wave h2{font-size:23px}#wave .nums{display:grid;grid-template-columns:1fr 1fr}#wave .nums b{font-size:18px}#wave .wstep{border-left:3px solid #d1dfdf;padding:10px 14px;margin:4px 0}#wave .focus{background:#ebf6f4;border-color:#117567}#wave .wstop{margin:14px 0;padding:12px;border-radius:10px;color:#893d18;background:#fff4e8;font-size:13px}#wave details{padding:12px;margin-bottom:9px}#wave form{display:flex;gap:6px;flex-wrap:wrap}#wave input,#wave select{font-size:16px;padding:6px;border:1px solid #b3c8cc;border-radius:8px;max-width:100%;min-width:0}#wave input[type=number]{width:120px}#wave [role=status]{color:#973f23}#help{border-top:4px solid #16675f;overflow-wrap:anywhere}#help summary{font-size:16px;color:#145862}#pat{display:block;width:100%;border-radius:9px;border:1px solid #9db6bf;font:16px system-ui;padding:12px;margin:6px 0 12px;background:#f9fcfd}#help a{display:inline-block;margin:5px 0}#clear{color:#913618}#conn{font-size:13px}#help button{min-height:44px}#help .row{gap:8px;justify-content:flex-start}</style><header><div><small>上岡式　/　W64　01.9</small><h1>うねり投資台帳</h1></div><div class="row"><button id="sync">↻ 最新に更新</button><label class="button" for="import">JSON読込</label><input type="file" accept=".json,application/json" id="import"></div></header>
+<span class="tag">実約定を手動記録・自動発注なし</span> <small>日本時間 ｜ 金額は円・税引前</small><div><small id="version" role="status"></small> <a id="refreshPage" href="./index.html?v=019">画面を再読込</a></div><div id="msg" role="status">読込中…</div><details id="help"><summary>GitHub同期設定　<span id="conn"></span></summary>
+<p>接続先　guscoord / ai-stock-advisor<br>対象リポジトリの読み取り専用で同期します。</p>
+<label for="pat"><b>読取専用トークンの登録・変更</b></label>
+<input id="pat" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="github_pat_ から始まる全文を貼り付け">
+<div class="row"><button id="connect" type="button">接続を確認して保存</button><button id="clear" type="button" hidden>同期を解除</button></div>
+<p><small>非公開台帳の読込に成功した場合だけ、このブラウザに保存して自動同期します。トークンはGitHub APIにのみ送信します。共有端末では保存せず、JSON読込をご利用ください。</small></p>
+<a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer">GitHubでトークンを管理 ↗</a>
+<p>Fine-grained token で対象を ai-stock-advisor に限定し、Contents を Read-only に設定してください。401の場合は有効なトークンを貼り直してください。</p>
+<details><summary>ファイルで一時表示する</summary><p>GitHubから paper.json をダウンロードし、上部の「JSON読込」で選択します。自動同期の設定は変わりません。</p><a href="https://github.com/guscoord/ai-stock-advisor/blob/main/forward/paper.json" target="_blank" rel="noopener noreferrer">非公開の paper.json を開く ↗</a></details></details>
+<div id="wave"></div><main id="app"></main><div id="goals"></div>
 
 <details><summary>計算方法</summary><p>記録上の評価合計は運用予算に確定損益と評価損益を加えた金額です。買付費用は平均取得単価に含めます。証券口座の残高は別途ご確認ください。</p></details>
-<footer><a href="legacy.html">旧台帳を開く ↗</a>　<small>旧台帳は従来の自動同期設定で開きます。</small></footer>
+
 <script>
 const $=id=>document.getElementById(id), app=$('app'),msg=$('msg'),esc=x=>String(x??'—').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=x=>Number.isFinite(x)?x.toLocaleString('ja-JP',{maximumFractionDigits:3}):'—',yen=x=>Number.isFinite(x)?num(Math.round(x))+'円':'—',cell=(k,v)=>'<div><small>'+k+'</small><b>'+v+'</b></div>',sum=(a,f)=>a.reduce((s,x)=>s+f(x),0),value=a=>sum(a.hold,h=>h.mark*h.qty),net=a=>a.cash+value(a),pl=v=>'<span class="'+(v<0?'negative':'pos')+'">'+(v>0?'+':'')+yen(v)+'</span>';
 function card(w,held=false,action=false){let q=w.qty,profit=w.target&&q?(w.target*.998-w.buy*1.002)*q:null;return '<article><div class="row"><b>'+esc(w.code)+'　'+esc(w.name)+'</b><span class="tag '+(w.side==='売り'?'sell':'')+'">'+(action?esc(w.side):held?'保有中':'監視中')+'</span></div><div class="nums">'+cell(held?'取得買値':'想定買値',num(w.buy))+cell('目標売値',num(w.target))+cell('参考株価',num(w.mark))+cell(action?'売買予定':held?'取得・保有中':'予定株数',num(q)+'株')+cell('回収の目安',esc(w.term))+cell('想定利益',pl(profit))+'</div>'+(held?'<div class="reason">取得日 '+esc(w.entry)+' ・ '+num(w.age)+'営業日経過　評価損益 '+pl((w.mark-w.buy*1.002)*q)+'</div>':'')+'<p class="reason">'+esc(w.reason)+'</p></article>'}
@@ -95,28 +104,64 @@ let live=s.waveWatch?.[0]?.live
 if(live){msg.textContent=source+' ｜ 株価基準日 '+(live.day||'待機中')+' ｜ 集計 '+(live.stamp||'待機中');msg.className=live.day===today?'':'bad';app.innerHTML='<details><summary>旧FT1の口座・取引履歴（凍結）</summary>'+out+'</details>';$('goals').innerHTML='<details><summary>旧FT1の目標（凍結）</summary>'+$('goals').innerHTML+'</details>'}
 }
 function fail(s){$('wave').replaceChildren();app.replaceChildren();$('goals').innerHTML='';msg.className='bad';msg.textContent=s;$('help').open=true}
-async function sync(){
+const configKey='kamioka_gh_sync_cfg_v1';
+function settings(){
+ const s=JSON.parse(localStorage.getItem(configKey)||'{}');
+ return s?.owner==='guscoord'&&s?.repo==='ai-stock-advisor'?s:{};
+}
+function statusLabel(){
+ try{
+  const stored=!!settings().token;
+  $('conn').textContent=stored?'設定あり':'未登録';
+  $('clear').hidden=!stored
+ }catch{$('conn').textContent='保存設定を確認してください';$('clear').hidden=false}
+}
+function busy(b){
+ for(const id of ['sync','import','pat','connect','clear'])$(id).disabled=b
+}
+$('connect').onclick=async()=>{
+ const candidate=$('pat').value.trim();
+ if(!/^github_pat_[a-zA-Z0-9_]+$/.test(candidate)){
+  msg.className='bad';msg.textContent='github_pat_ から始まる読取専用トークンの全文を入力してください。設定は変更していません。';return
+ }
+ $('pat').value='';
+ await sync(candidate);
+};
+$('clear').onclick=()=>{
+ if(!confirm('このブラウザの同期設定を解除しますか？ GitHubのトークンと取引記録は残ります。'))return;
+ try{localStorage.removeItem(configKey);$('pat').value='';manual=false;statusLabel();fail('同期を解除しました。')}
+ catch{fail('ブラウザの保存設定を確認してください。')}
+};
+statusLabel();
+async function sync(candidate=''){
+ if($('sync').disabled)return;
+ busy(true);
  $('wave').replaceChildren();app.replaceChildren();$('goals').innerHTML='';$('sync').disabled=true;$('import').disabled=true;msg.className='';msg.textContent='非公開台帳を照合中…';
  let timer,phase='設定';
  try{
- const cfg=JSON.parse(localStorage.getItem('kamioka_gh_sync_cfg_v1')||'{}')||{};
+ const cfg=candidate?{owner:'guscoord',repo:'ai-stock-advisor',token:candidate}:settings();
  const token=String(cfg.token||'').trim();
- if(!token||cfg.owner!=='guscoord'||cfg.repo!=='ai-stock-advisor')return fail('未連携 ｜ このブラウザに読取設定がありません。連携したSafariの通常タブで開くか、下の案内をご確認ください。');
+ if(!token||cfg.owner!=='guscoord'||cfg.repo!=='ai-stock-advisor')return fail('未連携 ｜ 下の「GitHub同期設定」で登録できます。');
  if(!/^[a-zA-Z0-9_]+$/.test(token))return fail('入力形式 ｜ トークンに空白や記号が混ざっています。設定をご確認ください。');
  phase='通信';
  const ctl=new AbortController();timer=setTimeout(()=>ctl.abort(),20000);
  const get=accept=>fetch('https://api.github.com/repos/guscoord/ai-stock-advisor/contents/forward/paper.json?ref=main&t='+Date.now(),{headers:{Authorization:'Bearer '+token,Accept:accept},credentials:'omit',redirect:'error',cache:'no-store',signal:ctl.signal});
  const r=await get('application/vnd.github+json');
  if(!r.ok){
- const errors={401:'認証できません。保存したトークンの期限・失効・入力内容を確認してください。',403:'アクセス制限。Contents の Read-only、承認状況、利用制限を確認してください。',404:'非公開ファイルを参照できません。ai-stock-advisor の選択と Contents の Read-only を確認してください。',429:'利用制限中です。時間をおいて再度お試しください。'};
+ const errors={401:'認証できません。有効なトークンを下の「GitHub同期設定」に貼り直してください。',403:'アクセス制限。Contents の Read-only、承認状況、利用制限を確認してください。',404:'非公開ファイルを参照できません。ai-stock-advisor の選択と Contents の Read-only を確認してください。',429:'利用制限中です。時間をおいて再度お試しください。'};
  return fail('GitHub '+r.status+' ｜ '+(errors[r.status]||'取得できません。時間をおいて再度お試しください。'))}
  phase='データ読込';
  let d=await r.json();
  if(d.encoding==='base64'&&d.content)d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(d.content.replace(/\s/g,'')),x=>x.charCodeAt(0))));
  else if(d.encoding==='none'){phase='通信';let raw=await get('application/vnd.github.raw+json');if(!raw.ok)return fail('GitHub '+raw.status+' ｜ 本文の取得に失敗しました。');phase='データ読込';d=await raw.json()}
- phase='台帳表示';render(d,'GitHub同期成功 '+new Date().toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo'}))
+ phase='台帳表示';if(!d.waveWatch?.some(w=>w?.live?.mode==='manual'))throw Error();render(d,'GitHub同期成功 '+new Date().toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo'}))
+ manual=false;
+ if(candidate){
+  try{localStorage.setItem(configKey,JSON.stringify(cfg));statusLabel();msg.textContent+=' ｜ 設定を保存しました'}
+  catch{msg.className='bad';msg.textContent='接続成功・設定の保存に失敗しました。このブラウザの保存制限を確認してください。';$('help').open=true}
+ }
  }catch(e){fail(e?.name==='AbortError'?'通信時間切れ ｜ 最新に更新を押してください。':phase+'エラー ｜ '+(phase==='通信'?'Safariで開き、通信環境を変えてお試しください。':'設定やファイル形式をご確認ください。'))}
- finally{clearTimeout(timer);$('sync').disabled=false;$('import').disabled=false}
+ finally{clearTimeout(timer);busy(false);if(candidate&&$('help').open&&!msg.textContent.includes('保存に失敗'))msg.textContent+=' 設定は変更していません。'}
 }
 let checking=false,manual=false,lastCheck=0;
 const build=Number(document.querySelector('meta[name="ledger-build"]').content);
@@ -129,7 +174,7 @@ function freshURL(){
 $('refreshPage').onclick=e=>{e.preventDefault();location.replace(freshURL())};
 async function updateLedger(){
  if(checking||$('sync').disabled)return;
- checking=true;lastCheck=Date.now();
+ checking=true;busy(true);lastCheck=Date.now();
  const badge=$('version'),ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),4500);
  badge.textContent='画面の版を確認中…';
  try{
@@ -138,17 +183,17 @@ async function updateLedger(){
   const m=(await res.text()).match(/<meta name="ledger-build" content="(\d+)">/);
   if(!m||Number(m[1])<build)throw Error();
   if(Number(m[1])>build){
-   if(!manual&&!new URL(location.href).searchParams.has('upgrade')){
+   if(!manual&&!$('pat').value&&!new URL(location.href).searchParams.has('upgrade')){
     const dest=new URL(freshURL());dest.searchParams.set('upgrade',m[1]);location.replace(dest.href);return;
    }
    badge.textContent='新版があります。画面を再読込してください。';
   }else badge.textContent='画面は最新版です。';
  }catch{badge.textContent='画面の版を確認できません。'}
- finally{clearTimeout(timer);checking=false}
+ finally{clearTimeout(timer);checking=false;busy(false)}
  if(!manual)await sync();
 }
-$('sync').onclick=()=>{manual=false;updateLedger()};
-window.addEventListener('pageshow',e=>{if(e.persisted&&!manual)updateLedger()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!manual&&Date.now()-lastCheck>300000)updateLedger()});
+$('sync').onclick=()=>{manual=false;return updateLedger()};
+window.addEventListener('pageshow',e=>{if(e.persisted&&!$('help').open&&!manual)updateLedger()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('help').open&&!manual&&Date.now()-lastCheck>300000)updateLedger()});
 $('import').onchange=async e=>{let f=e.target.files[0];if(!f)return;manual=true;try{render(JSON.parse(await f.text()),'手動読込')}catch{fail('非公開台帳の形式が違います。paper.json を選択してください。')}e.target.value=''};updateLedger();
 </script></html>
