@@ -1,8 +1,8 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://api.github.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="ledger-build" content="20"><title>上岡式 ｜ うねり投資台帳</title>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://api.github.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="ledger-build" content="21"><title>上岡式 ｜ うねり投資台帳</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:20px;background:#f1f5f7;color:#172e41;font:14px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}header,nav,.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}h1,h2,h3,p{margin:0}header{margin:6px 0 18px}h1{font-size:21px}h2{font-size:18px}h3{margin:20px 0 8px;font-size:15px}small,.muted,summary{font-size:12px;color:#52687c}button,.button,a{font:inherit;text-decoration:none;cursor:pointer;border-radius:10px;color:#164868;padding:8px 13px;background:white;border:1px solid #d8e3eb}button:first-child{background:#145862;color:white}button:disabled{opacity:.6}section,details,.box{border-radius:18px;background:white;border:1px solid #dce5eb;padding:20px;margin-bottom:14px;min-width:0}summary{cursor:pointer;font-weight:700}details p{margin:10px 0}#msg{padding:10px 0;font-size:13px}#msg.bad{color:#9a380b;font-weight:bold}.hero{background:linear-gradient(110deg,#112941,#13515e);color:white;border:0}.hero small{color:#bed7e2}.hero strong{font-size:clamp(26px,5vw,38px);letter-spacing:.01em;display:block}.grid,.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.nums{gap:9px;margin-top:14px}.nums b,.nums small{display:block}.nums b{font-size:16px}.track{height:7px;border-radius:6px;background:#a9b8ff;margin-top:16px;overflow:hidden}.track i{display:block;height:100%;background:#60d7bf}.account{border-top:5px solid var(--c)}.account h2,.accent{color:var(--c)}.amount{font-size:24px;font-weight:750}article{border-top:1px solid #dce5eb;padding:13px 0;overflow-wrap:anywhere}article .nums{grid-template-columns:repeat(3,minmax(0,1fr))}article .nums b{font-size:14px}.tag{display:inline-block;background:#def4ee;color:#086455;border-radius:7px;padding:3px 9px;font-size:12px;font-weight:700}.sell{background:#fff0de;color:#8e4115}.empty{background:#f4f7fa;padding:12px;border-radius:10px;font-size:13px;color:#455b70}.reason{margin-top:9px;color:#576980;font-size:12px}.negative{color:#af3629}.pos{color:#087660}nav{justify-content:flex-start;margin:15px 0}nav a{flex:1;text-align:center;font-weight:700}section{scroll-margin:12px}footer{padding:20px 0;color:#52687c}input{max-width:100%}#import{display:none}a:hover,button:hover,.button:hover{filter:brightness(.95)}@media(max-width:780px){body{padding:12px}.grid{display:block}section,.box,details{padding:15px}.nums b{font-size:15px}article .nums b{font-size:13px}article .nums small{font-size:11px}.amount{font-size:22px}}@media print{header .row,nav,footer,details{display:none}article{break-inside:avoid}}
-.goals{border-top:4px solid #12645e;scroll-margin:10px}.goals details{padding:12px;margin:12px 0 0;border-radius:12px}.goals summary{color:#164868;font-size:14px}.reviewtop{background:#eaf5f4;padding:14px;border-radius:12px;margin-top:12px;color:#13515e}.reviewtop .nums b{font-size:22px}.reviewtop progress{display:block;width:100%;height:9px;accent-color:#147568;margin:10px 0}.criterion{display:grid;align-items:center;grid-template-columns:1fr auto auto;gap:7px;border-bottom:1px solid #edf1f4;padding:10px 0;font-size:13px;overflow-wrap:anywhere}.criterion small{display:block}.criterion .tag{font-size:11px;padding:3px 6px}.gray{color:#52647b;background:#edf2f6}.goals table{width:100%;text-align:right;border-collapse:collapse;margin-top:10px;font-size:13px}.goals td,.goals th{padding:6px 2px;border-bottom:1px solid #edf1f4}.goals th:first-child{text-align:left}.goals tbody tr:nth-child(3){background:#eaf5f4;color:#13515e}.goals .reason{font-size:12px}@media(max-width:420px){.goals{padding:12px}.goals details{padding:9px}.criterion{font-size:12px;gap:5px}.criterion small{font-size:11px}.goals h2{font-size:16px}}#wave section{border-top:5px solid #116663}#wave h2{font-size:23px}#wave .nums{display:grid;grid-template-columns:1fr 1fr}#wave .nums b{font-size:18px}#wave .wstep{border-left:3px solid #d1dfdf;padding:10px 14px;margin:4px 0}#wave .focus{background:#ebf6f4;border-color:#117567}#wave .wstop{margin:14px 0;padding:12px;border-radius:10px;color:#893d18;background:#fff4e8;font-size:13px}#wave details{padding:12px;margin-bottom:9px}#wave form{display:flex;gap:6px;flex-wrap:wrap}#wave input,#wave select{font-size:16px;padding:6px;border:1px solid #b3c8cc;border-radius:8px;max-width:100%;min-width:0}#wave input[type=number]{width:120px}#wave [role=status]{color:#973f23}#help{border-top:4px solid #16675f;overflow-wrap:anywhere}#help summary{font-size:16px;color:#145862}#pat{display:block;width:100%;border-radius:9px;border:1px solid #9db6bf;font:16px system-ui;padding:12px;margin:6px 0 12px;background:#f9fcfd}#help a{display:inline-block;margin:5px 0}#clear{color:#913618}#conn{font-size:13px}#help button{min-height:44px}#help .row{gap:8px;justify-content:flex-start}article a{overflow-wrap:anywhere}article .reviewtop p{line-height:1.65}</style><header><div><small>上岡式　/　W64　02.0</small><h1>うねり投資台帳</h1></div><div class="row"><button id="sync">↻ 最新に更新</button><label class="button" for="import">JSON読込</label><input type="file" accept=".json,application/json" id="import"></div></header>
-<span class="tag">実約定を手動記録・自動発注なし</span> <small>日本時間 ｜ 金額は円・税引前</small><div><small id="version" role="status"></small> <a id="refreshPage" href="./index.html?v=020">画面を再読込</a></div><div id="msg" role="status">読込中…</div><details id="help"><summary>GitHub同期設定　<span id="conn"></span></summary>
+.goals{border-top:4px solid #12645e;scroll-margin:10px}.goals details{padding:12px;margin:12px 0 0;border-radius:12px}.goals summary{color:#164868;font-size:14px}.reviewtop{background:#eaf5f4;padding:14px;border-radius:12px;margin-top:12px;color:#13515e}.reviewtop .nums b{font-size:22px}.reviewtop progress{display:block;width:100%;height:9px;accent-color:#147568;margin:10px 0}.criterion{display:grid;align-items:center;grid-template-columns:1fr auto auto;gap:7px;border-bottom:1px solid #edf1f4;padding:10px 0;font-size:13px;overflow-wrap:anywhere}.criterion small{display:block}.criterion .tag{font-size:11px;padding:3px 6px}.gray{color:#52647b;background:#edf2f6}.goals table{width:100%;text-align:right;border-collapse:collapse;margin-top:10px;font-size:13px}.goals td,.goals th{padding:6px 2px;border-bottom:1px solid #edf1f4}.goals th:first-child{text-align:left}.goals tbody tr:nth-child(3){background:#eaf5f4;color:#13515e}.goals .reason{font-size:12px}@media(max-width:420px){.goals{padding:12px}.goals details{padding:9px}.criterion{font-size:12px;gap:5px}.criterion small{font-size:11px}.goals h2{font-size:16px}}#wave section{border-top:5px solid #116663}#wave h2{font-size:23px}#wave .nums{display:grid;grid-template-columns:1fr 1fr}#wave .nums b{font-size:18px}#wave .wstep{border-left:3px solid #d1dfdf;padding:10px 14px;margin:4px 0}#wave .focus{background:#ebf6f4;border-color:#117567}#wave .wstop{margin:14px 0;padding:12px;border-radius:10px;color:#893d18;background:#fff4e8;font-size:13px}#wave details{padding:12px;margin-bottom:9px}#wave form{display:flex;gap:6px;flex-wrap:wrap}#wave input,#wave select{font-size:16px;padding:6px;border:1px solid #b3c8cc;border-radius:8px;max-width:100%;min-width:0}#wave input[type=number]{width:120px}#wave [role=status]{color:#973f23}#help{border-top:4px solid #16675f;overflow-wrap:anywhere}#help summary{font-size:16px;color:#145862}#pat{display:block;width:100%;border-radius:9px;border:1px solid #9db6bf;font:16px system-ui;padding:12px;margin:6px 0 12px;background:#f9fcfd}#help a{display:inline-block;margin:5px 0}#clear{color:#913618}#conn{font-size:13px}#help button{min-height:44px}#help .row{gap:8px;justify-content:flex-start}article a{overflow-wrap:anywhere}article .reviewtop p{line-height:1.65}.bars{max-width:700px;margin:18px auto;line-height:1.55}.bars svg{display:block;width:100%;font:12px system-ui;fill:#52687c}.bars .tf button{background:#edf3f6;color:#25445b;border:none;padding:9px 15px}.bars button[aria-pressed=true]{background:#145862;color:white}.bars .tf{background:#edf3f6;border-radius:10px;padding:3px}.plot{margin-top:8px;cursor:crosshair}.keys{display:flex;gap:3px 14px;flex-wrap:wrap;font-weight:650;font-size:13px;margin:6px 0}.quote{border-block:1px solid #dce5eb;padding:8px 0;font-size:13px}.bars small{display:block}</style><header><div><small>上岡式　/　W64　02.1</small><h1>うねり投資台帳</h1></div><div class="row"><button id="sync">↻ 最新に更新</button><label class="button" for="import">JSON読込</label><input type="file" accept=".json,application/json" id="import"></div></header>
+<span class="tag">実約定を手動記録・自動発注なし</span> <small>日本時間 ｜ 金額は円・税引前</small><div><small id="version" role="status"></small> <a id="refreshPage" href="./index.html?v=021">画面を再読込</a></div><div id="msg" role="status">読込中…</div><details id="help"><summary>GitHub同期設定　<span id="conn"></span></summary>
 <p>接続先　guscoord / ai-stock-advisor<br>対象リポジトリの読み取り専用で同期します。</p>
 <label for="pat"><b>読取専用トークンの登録・変更</b></label>
 <input id="pat" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="github_pat_ から始まる全文を貼り付け">
@@ -75,6 +75,80 @@ function insights(a){
  return h+'<details '+(n.delta<0?'open':'')+'><summary>週次ニュース ｜ '+esc(n.date)+'　'+(n.ok?num(n.count)+'件':'未取得')+'　'+(n.delta>0?'+':'')+num(n.delta)+'点</summary><p>'+result+'</p><p>業績点 '+(Number.isFinite(a.beforeNews)?num(a.beforeNews)+' → '+num(a.quality)+' / 10':'実績不足で点数反映を保留')+'</p><small>直近'+num(n.span)+'日 ｜ '+esc(n.sources?.join('・'))+'　見出しのルール判定。最大±2点、重複加算なし。重要順に最大6件。本文の確認が必要です。</small>'+
  (n.articles||[]).map(x=>'<p><small>'+esc(x.date)+'　'+esc(x.reason)+'　'+(x.pts>0?'+':'')+num(x.pts)+'</small><br>'+link(x.url,x.title)+'</p>').join('')+'</details>'
 }
+function mountCharts(s){
+ const fixed=s.waveWatch[0]
+ for(const [i,a] of (s.w64?.items||[]).entries()){
+  const el=$('bars'+i)
+  if(!el)continue
+  try{
+   const primary=a.code===fixed.code, money=v=>num(v)+'円'
+   let levels=[],note=''
+   const buy='#006f65',sell='#af4710',inks=['#2461d3','#9241b3','#a86d00']
+   function mark(tag,lo,hi,color){if([lo,hi].every(v=>Number.isFinite(v)&&v>0)&&lo<=hi)levels.push({tag,lo,hi,color})}
+   if(primary){
+    mark('打診',fixed.low,fixed.high,buy);mark('追加',fixed.add,fixed.chase,buy)
+    mark('利確①',fixed.first,fixed.first,sell);mark('利確②',fixed.second,fixed.second,sell)
+    mark('延長',fixed.extend,fixed.last,sell)
+    note='打診は反発確認後。追加は予算内、延長は上昇が強い場合。'
+   }else{
+    mark('買い候補',a.support,a.limit,buy)
+    note=levels.length?'買い候補は支持線から費用・予算を考慮した上限まで。反発と週次条件を確認。':'買い候補なし。支持線と買い上限の条件が合うまで保留。'
+    mark('売り目安',a.target,a.target,sell)
+   }
+   el.innerHTML='<div class="row"><b>株価と売買目安</b><div class="tf"><button type="button">日足</button><button type="button">週足</button></div></div><div class="plot"></div><div class="quote"></div><div class="keys"></div><small></small>'
+   const tabs=el.querySelectorAll('button'),plot=el.querySelector('.plot'),quote=el.querySelector('.quote')
+   el.querySelector('.keys').innerHTML=levels.map(l=>'<span style="color:'+l.color+'">'+l.tag+' '+num(l.lo)+(l.hi>l.lo?'〜'+num(l.hi):'')+'円</span>').join('')
+   el.querySelector('small').textContent=note+' 現在の目安を過去の値動きに重ねています。'
+   function paint(weekly){
+    tabs.forEach((t,j)=>t.setAttribute('aria-pressed',String(j===Number(weekly))))
+    const data=a.chart?.[weekly?'w':'d'],periods=weekly?[13,26,52]:[5,25,75],unit=weekly?'週':'日'
+    quote.textContent='';plot.onclick=null
+    if(!Array.isArray(data)||!data.length||data.at(-1)[0]!==s.w64.day||!data.every(r=>r.length===8&&r.slice(1,5).every(Number.isFinite)&&r.slice(5).every(v=>v===null||Number.isFinite(v)))){
+     plot.textContent='チャート取得待ち';return
+    }
+    const vals=data.flatMap(r=>r.slice(1).filter(Number.isFinite)).concat(levels.flatMap(l=>[l.lo,l.hi]))
+    let min=Math.min(...vals),max=Math.max(...vals),pad=(max-min)*.07||1
+    min-=pad;max+=pad
+    const W=400,R=338,dx=R/data.length,x=j=>(j+.5)*dx,y=v=>14+236*(max-v)/(max-min)
+    let out='<svg viewBox="0 0 400 284" role="img" aria-label="'+esc(a.code)+' '+(weekly?'週':'日')+'足と移動平均線">'
+    for(let k=0;k<=5;k++){
+     const v=min+(max-min)*k/5
+     out+='<path stroke="#dbe5ec" d="M0 '+y(v)+'H338"/><text x="398" text-anchor="end" y="'+(y(v)+4)+'">'+num(Math.round(v*(max-min<50?10:1))/(max-min<50?10:1))+'</text>'
+    }
+    let labels=levels.map(l=>({...l,cy:y((l.lo+l.hi)/2)})).sort((u,v)=>u.cy-v.cy)
+    let last=-5
+    labels.forEach(l=>{
+     last=l.pos=Math.max(last+20,l.cy)
+     out+='<rect width="338" y="'+y(l.hi)+'" height="'+Math.max(1,y(l.lo)-y(l.hi))+'" fill="'+l.color+'" opacity=".12"/><path d="M0 '+y(l.hi)+'H338 M0 '+y(l.lo)+'H338" stroke="'+l.color+'" stroke-dasharray="4 3"/>'
+    })
+    for(let j=labels.length-1;j>=0;j--)labels[j].pos=Math.min(labels[j].pos,j===labels.length-1?248:labels[j+1].pos-20)
+    data.forEach((r,j)=>{
+     const [,o,h,l,c]=r,col=c>=o?'#d94940':'#197c91',xx=x(j)
+     out+='<path stroke="'+col+'" d="M'+xx+' '+y(h)+'V'+y(l)+'"/><rect x="'+(xx-dx*.34)+'" y="'+y(Math.max(o,c))+'" width="'+dx*.68+'" height="'+Math.max(1.2,Math.abs(y(o)-y(c)))+'" fill="'+col+'"/>'
+    })
+    inks.forEach((col,k)=>{
+     let line=data.map((r,j)=>r[k+5]==null?'':(j&&data[j-1][k+5]!=null?'L':'M')+x(j)+' '+y(r[k+5])).join('')
+     if(line)out+='<path fill="none" stroke="'+col+'" stroke-width="1.6" d="'+line+'"/>'
+    })
+    for(let k=0;k<4;k++){
+     const j=Math.round((data.length-1)*k/3)
+     out+='<text x="'+(2+109*k)+'" y="277" text-anchor="'+(k?'middle':'start')+'">'+esc(data[j][0].slice(2).replaceAll('-','/'))+'</text>'
+    }
+    for(const l of labels)out+='<path d="M51 '+l.pos+'L67 '+l.cy+'H87" stroke="'+l.color+'" fill="none"/><rect x="0" y="'+(l.pos-9)+'" width="53" height="18" fill="'+l.color+'" rx="4"/><text fill="white" x="26" y="'+(l.pos+4)+'" text-anchor="middle">'+l.tag+'</text>'
+    plot.innerHTML=out+'<path class="cursor" stroke="#243b53" stroke-dasharray="2 3"/><circle r="3.5" fill="#142f47" stroke="white"/></svg>'
+    function inspect(j){
+     const r=data[j],xx=x(j)
+     plot.querySelector('.cursor').setAttribute('d','M'+xx+' 8V254')
+     const dot=plot.querySelector('circle');dot.setAttribute('cx',xx);dot.setAttribute('cy',y(r[4]))
+     quote.innerHTML='<b>'+esc(r[0])+'　終値 '+money(r[4])+'</b><br>始 '+num(r[1])+'　高 '+num(r[2])+'　安 '+num(r[3])+'<div class="keys">'+periods.map((p,k)=>'<span style="color:'+inks[k]+'">'+p+unit+' '+num(r[5+k])+'</span>').join('')+'</div><small>単純移動平均 ｜ 赤は陽線、青緑は陰線<br>タップで各足を確認 ・ '+(weekly?'最終週は週途中を含む':'終値ベース')+'</small>'
+    }
+    plot.onclick=e=>{let b=plot.querySelector('svg').getBoundingClientRect();inspect(Math.min(data.length-1,Math.max(0,Math.floor((e.clientX-b.left)*W/b.width/dx))))}
+    inspect(data.length-1)
+   }
+   tabs.forEach((t,k)=>t.onclick=()=>paint(k===1));paint(false)
+  }catch{el.textContent='チャートの表示を保留しています。'}
+ }
+}
 function rotation(s){
  const names={}
  const r=s.w64
@@ -87,7 +161,7 @@ function rotation(s){
  (i?'<p><b>'+(a.ok?'週次条件内':'条件待ち')+'</b>　'+esc(a.issues?.join('・')||'')+'</p><p>谷の間隔 '+esc(a.cycles?.join('・'))+' 営業日<br>監視帯 '+(a.limit>=a.support?num(a.support)+'〜'+num(a.limit)+'円':'再設定待ち')+' ／ 戻り目安 '+num(a.target)+'円</p>':'')+
  '<p>'+esc(a.status)+(i?'':a.ok?'':' ｜ 週次条件外')+'</p>'+(a.note?'<p>'+esc(a.note)+'</p>':'')+'<div class="nums">'+cell('テクニカル',score(a.tech,70))+cell('業績・市場期待',score(a.fund,30))+cell('終値',num(a.price)+'円')+cell('費用後の上値余地',pc(a.room))+
  cell('次回決算予定',esc(a.event))+cell('市場予想EPS',num(a.eps))+cell('四半期売上前年比',pc(a.growth))+cell('営業利益率',pc(a.margin))+'</div>'+
- insights(a)+'<details><summary>周期と織り込みの確認</summary><p>谷の間隔 '+esc(a.cycles?.join('・'))+' 営業日<br>支持線目安 '+yen(a.support)+' ／ 戻り目安 '+yen(a.target)+'<br>四半期末 '+esc(a.period)+' ／ 営業利益率の前年差 '+num(a.marginChange)+'pt<br>比較基準 '+esc(a.base)+' ／ 同じ決算の予想EPS変化 '+pc(a.rev)+' ／ 同期間の株価変化 '+pc(a.moveSince)+'</p></details></article>').join('')+
+ '<div class="bars" id="bars'+i+'"></div>'+insights(a)+'<details><summary>周期と織り込みの確認</summary><p>谷の間隔 '+esc(a.cycles?.join('・'))+' 営業日<br>支持線目安 '+yen(a.support)+' ／ 戻り目安 '+yen(a.target)+'<br>四半期末 '+esc(a.period)+' ／ 営業利益率の前年差 '+num(a.marginChange)+'pt<br>比較基準 '+esc(a.base)+' ／ 同じ決算の予想EPS変化 '+pc(a.rev)+' ／ 同期間の株価変化 '+pc(a.moveSince)+'</p></details></article>').join('')+
  (r.items.length===1?'<p>新たな乗り継ぎ候補はありません。</p>':'')+
  '<details><summary>評価の見方</summary><p>支持線を守り費用後の上値余地が10%以上ある候補を優先。監視帯は直近3つの谷の中央値から最大6%上まで、費用後10%の余地と予算の範囲内。売買指示ではありません。Yahoo Financeの次回決算予定が92日以内で、同日程の7〜35日前の市場予想と四半期実績が揃った場合に採点。増収と利益率の改善、EPS予想の変化、株価の先行度を各10点で評価。日程は変更される場合があります。上値余地は過去の高値を基にした試算で、期待収益率や上昇確率を示すものではありません。重要開示・一時要因は別途要確認。</p></details></section>'
 }
@@ -118,7 +192,7 @@ function render(s,source){if(s.mode!=='PAPER-FT1'||![s.short,s.nisa].every(a=>a&
 let total=net(s.short)+net(s.nisa),capital=s.short.principal+s.nisa.principal,part=100*net(s.short)/total,stamp=s.updated.slice(0,16).replace('T',' '),today=new Date(Date.now()+32400000).toISOString().slice(0,10),active=s.last===today&&s.status.startsWith('終値確定'),stale=today!==s.updated.slice(0,10);
 function account(k,title,sub,color){let a=s[k],actions=a.actions.filter(x=>active&&x.signal===s.last),pending=stale?'前回記録・最新データを確認してください':active?'条件に合う指示なし':'判定待ち。売買は保留です。';return '<section class="account" id="'+k+'" style="--c:'+color+'"><div class="row"><h2>'+title+'</h2><small>'+sub+'</small></div><div class="amount">'+yen(net(a))+'</div><div class="nums">'+cell('現金残高',yen(a.cash))+cell('保有時価',yen(value(a)))+cell('累計実現損益',pl(a.realized))+cell('評価損益',pl(net(a)-a.principal-a.realized))+cell('入金累計',yen(a.principal))+cell('口座損益',pl(net(a)-a.principal))+'</div><h3 class="accent">推奨アクション ｜ 仮想</h3>'+['買い','売り'].map(side=>group(side,actions.filter(x=>x.side===side),pending,side==='売り',true)).join('')+(!active&&a.actions.length?'<details><summary>前回判定 '+esc(s.last)+' の記録</summary>'+a.actions.map(x=>card(x,x.side==='売り',true)).join('')+'</details>':'')+group('保有株式',a.hold,'保有株式はありません',true)+group('監視株式',a.watch,'該当する候補はありません')+(s.references?.[k]?.length?'<details><summary>開始時の旧監視リスト</summary>'+s.references[k].map(x=>card(x)).join('')+'</details>':'')+'</section>'}
 let out='<section class="hero"><small>総評価額 ｜ 仮想資産</small><strong>'+yen(total)+'</strong><div class="row"><span>運用損益・元本比　'+yen(total-capital)+' （'+((total/capital-1)*100).toFixed(2)+'%）</span><span>入金累計　'+yen(capital)+'</span></div><div class="track"><i style="width:'+Math.max(0,Math.min(100,part))+'%"></i></div><div class="row"><span>特定 '+part.toFixed(1)+'%</span><span>NISA '+(100-part).toFixed(1)+'%</span></div><div class="nums">'+cell('特定口座',yen(net(s.short)))+cell('NISA口座',yen(net(s.nisa)))+'</div></section><div class="row"><b>'+esc(s.status)+'</b><small>当日価格 '+num(s.coverage)+' / '+num(s.universe)+' 銘柄　最終確定日 '+esc(s.last||'未確定')+'</small></div><nav><a href="#goals">目標 ↓</a><a href="#short">特定口座 ↓</a><a href="#nisa">NISA口座 ↓</a></nav><div class="grid">'+account('short','特定口座','超短期・短期','#00786d')+account('nisa','NISA口座','中期大化け','#4756af')+'</div>';
-out+='<details><summary>仮想売買の記録　'+s.trades.length+'件</summary>'+s.trades.slice().reverse().map(t=>'<article>'+esc([t.day,t.account==='short'?'特定':'NISA',t.code,t.side,num(t.qty)+'株',num(t.open)+'円',t.result].join('　'))+' '+pl(t.profit)+'</article>').join('')+'</details>';app.innerHTML=out;showGoals(s);showWave(s);$('wave').insertAdjacentHTML('beforeend',rotation(s));msg.className=stale?'bad':'';msg.textContent=(stale?'過去の記録 ｜ ':'')+source+'　更新 '+stamp+'　開始 '+s.start.slice(0,10);$('help').open=false
+out+='<details><summary>仮想売買の記録　'+s.trades.length+'件</summary>'+s.trades.slice().reverse().map(t=>'<article>'+esc([t.day,t.account==='short'?'特定':'NISA',t.code,t.side,num(t.qty)+'株',num(t.open)+'円',t.result].join('　'))+' '+pl(t.profit)+'</article>').join('')+'</details>';app.innerHTML=out;showGoals(s);showWave(s);$('wave').insertAdjacentHTML('beforeend',rotation(s));mountCharts(s);msg.className=stale?'bad':'';msg.textContent=(stale?'過去の記録 ｜ ':'')+source+'　更新 '+stamp+'　開始 '+s.start.slice(0,10);$('help').open=false
 let live=s.waveWatch?.[0]?.live
 if(live){msg.textContent=source+' ｜ 株価基準日 '+(live.day||'待機中')+' ｜ 集計 '+(live.stamp||'待機中');msg.className=live.day===today?'':'bad';app.innerHTML='<details><summary>旧FT1の口座・取引履歴（凍結）</summary>'+out+'</details>';$('goals').innerHTML='<details><summary>旧FT1の目標（凍結）</summary>'+$('goals').innerHTML+'</details>'}
 }
