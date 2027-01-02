@@ -1,0 +1,15 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'"><title>C19｜日末照合</title>
+<style>body{max-width:620px;margin:6vh auto;padding:20px;background:#edf3f5;color:#173341;font:16px/1.8 system-ui}section{background:white;padding:22px;border-radius:15px;border-top:5px solid #00665e}h1{font-size:26px}a{color:#00665e}input{max-width:100%}output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f6f5;padding:16px;margin:20px 0}button,::file-selector-button{background:#145661;color:white;padding:12px;border:0;border-radius:8px;font-size:15px}</style>
+<a href="./">← 投資台帳</a><h1>C19　日末照合</h1><section>非公開側の <b>c19_live_result.json</b> を選択してください。端末内で表示します。自動同期・承認・発注機能はありません。<p><input type=file accept=".json" aria-label="日末結果"></p><output>未読込・判定保留</output><button>表示を消去</button></section><p>出所は元の実行履歴と照合してください。未評価の項目は正常件数に含めません。</p>
+<script>
+const field=document.querySelector('input'),out=document.querySelector('output')
+function show(x,now){
+const today=new Date(now+32400000).toISOString().slice(0,10)
+if(x.schema!=='C19-LIVE-1'||x.kind!=='observed'||x.auto_apply!==false||x.reconciled!==true||![1,2,3,4].includes(x.level)||!Array.isArray(x.未評価)||!x.口座?.actual||!x.診断||Object.keys(x.診断).length!==8||!/^[a-f0-9]{64}$/.test(x.input_sha256))throw Error()
+if(x.asof!==today||!(Date.parse(x.generated)>=Date.parse(today+'T15:30:00+09:00')&&Date.parse(x.generated)<=now))return '当日分を確認できません。判定保留'
+return [today+'　L'+x.level,x.未評価.length?'部分判定　未評価 '+x.未評価.join('、'):'入力範囲で判定',x.現在の下落に対する案,...Object.values(x.診断).map(v=>v.name+'　'+(v.level==null?'未評価':'L'+v.level)+'（'+v.n+'件）')].join('\n')
+}
+let seq=0
+field.onchange=async()=>{let id=++seq;out.textContent='確認中';try{let f=field.files[0];if(!f||f.size>5000000)throw Error();let msg=show(JSON.parse(await f.text()),Date.now());if(id===seq)out.textContent=msg}catch{if(id===seq)out.textContent='実績ファイルを確認できません。判定保留'}}
+document.querySelector('button').onclick=()=>{seq++;field.value='';out.textContent='未読込・判定保留'}
+</script></html>
